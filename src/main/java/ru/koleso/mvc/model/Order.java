@@ -17,10 +17,4 @@ public class Order {
     private BigDecimal amount;
 
     private String products;
-
-    private enum Status {
-        NEW,
-        PACKED,
-        DELIVERED
-    }
 }
