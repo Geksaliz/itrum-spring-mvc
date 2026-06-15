@@ -7,7 +7,7 @@ import ru.koleso.mvc.dto.request.OrderRequest;
 import ru.koleso.mvc.service.OrderService;
 
 @RestController
-@RequestMapping("/api/orders")
+@RequestMapping("/api/v1/orders")
 public class OrderController {
     private final OrderService orderService;
 

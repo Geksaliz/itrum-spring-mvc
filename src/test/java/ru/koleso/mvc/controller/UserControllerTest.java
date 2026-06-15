@@ -44,7 +44,7 @@ public class UserControllerTest {
         UserResponse savedUser = new UserResponse(uuid, "Koleso", "koleso@example.ru");
         when(userService.create(any(UserRequest.class))).thenReturn(savedUser);
 
-        mockMvc.perform(post("/api/users")
+        mockMvc.perform(post("/api/v1/users")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())
@@ -59,7 +59,7 @@ public class UserControllerTest {
     void shouldReturnBadRequestInvalidEmailFormatValidationErrorWhenCreateUser() throws Exception {
         UserRequest request = new UserRequest("Koleso", "invalid-format");
 
-        mockMvc.perform(post("/api/users")
+        mockMvc.perform(post("/api/v1/users")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isBadRequest())
@@ -74,7 +74,7 @@ public class UserControllerTest {
         String longEmail = "a".repeat(250) + "@example.ru";
         UserRequest request = new UserRequest("Koleso", longEmail);
 
-        mockMvc.perform(post("/api/users")
+        mockMvc.perform(post("/api/v1/users")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isBadRequest())
@@ -88,7 +88,7 @@ public class UserControllerTest {
     void shouldReturnBadRequestNameAndEmailAreBlankValidationErrorWhenCreateUser() throws Exception {
         UserRequest request = new UserRequest("", " ");
 
-        mockMvc.perform(post("/api/users")
+        mockMvc.perform(post("/api/v1/users")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isBadRequest())
@@ -109,7 +109,7 @@ public class UserControllerTest {
         PageResponse<UserResponse> page = new PageResponse<>(List.of(user), 0, 10, 1, 1);
         when(userService.findAll(0, 10)).thenReturn(page);
 
-        mockMvc.perform(get("/api/users")
+        mockMvc.perform(get("/api/v1/users")
                         .param("page", "0")
                         .param("size", "10"))
                 .andExpect(status().isOk())
@@ -130,7 +130,7 @@ public class UserControllerTest {
                 );
         when(userService.getUser(id)).thenReturn(response);
 
-        mockMvc.perform(get("/api/users/{id}", id))
+        mockMvc.perform(get("/api/v1/users/{id}", id))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(id.toString()))
                 .andExpect(jsonPath("$.name").value("Koleso"))
@@ -155,7 +155,7 @@ public class UserControllerTest {
                 );
         when(userService.update(eq(id), any(UserRequest.class))).thenReturn(response);
 
-        mockMvc.perform(put("/api/users/{id}", id)
+        mockMvc.perform(put("/api/v1/users/{id}", id)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk())
@@ -173,7 +173,7 @@ public class UserControllerTest {
                 .when(userService)
                 .delete(id);
 
-        mockMvc.perform(delete("/api/users/{id}", id))
+        mockMvc.perform(delete("/api/v1/users/{id}", id))
                 .andExpect(status().isNoContent());
 
         verify(userService).delete(id);
@@ -190,7 +190,7 @@ public class UserControllerTest {
         PageResponse<UserResponse> page = new PageResponse<>(List.of(user), 0, 10, 1, 1);
         when(userService.findAll(0, 10)).thenReturn(page);
 
-        mockMvc.perform(get("/api/users")
+        mockMvc.perform(get("/api/v1/users")
                         .param("page", "0")
                         .param("size", "10"))
                 .andExpect(status().isOk())
@@ -214,7 +214,7 @@ public class UserControllerTest {
                 );
         when(userService.getUser(id)).thenReturn(response);
 
-        mockMvc.perform(get("/api/users/{id}", id))
+        mockMvc.perform(get("/api/v1/users/{id}", id))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(id.toString()))
                 .andExpect(jsonPath("$.name").value("Koleso"))
