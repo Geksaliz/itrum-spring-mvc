@@ -6,18 +6,24 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import ru.koleso.mvc.dto.request.UserRequest;
+import ru.koleso.mvc.dto.response.OrderResponse;
+import ru.koleso.mvc.dto.response.PageResponse;
 import ru.koleso.mvc.dto.response.UserResponse;
 import ru.koleso.mvc.model.User;
+import ru.koleso.mvc.repository.OrderRepository;
 import ru.koleso.mvc.repository.UserRepository;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
 public class UserService {
     private final UserRepository userRepository;
+    private final OrderRepository orderRepository;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, OrderRepository orderRepository) {
         this.userRepository = userRepository;
+        this.orderRepository = orderRepository;
     }
 
     public UserResponse create(UserRequest request) {
@@ -26,17 +32,29 @@ public class UserService {
         return new UserResponse(user);
     }
 
-    public Page<UserResponse> findAll(int page, int size) {
+    public PageResponse<UserResponse> findAll(int page, int size) {
         final Pageable pageable = PageRequest.of(page, size);
 
-        return userRepository.findAll(pageable)
-                .map(UserResponse::new);
+        final Page<User> user = userRepository.findAll(pageable);
+
+        return new PageResponse<>(
+                user.getContent().stream().map(UserResponse::new).toList(),
+                user.getNumber(),
+                user.getSize(),
+                user.getTotalElements(),
+                user.getTotalPages()
+        );
     }
 
     public UserResponse getUser(UUID userId) {
-        return userRepository.findById(userId)
-                .map(UserResponse::new)
+        final User user = userRepository.findById(userId)
                 .orElseThrow(() -> new EntityNotFoundException("User with id: " + userId + " not found"));
+        final List<OrderResponse> orders = orderRepository.findAllByUserId(userId)
+                .stream()
+                .map(OrderResponse::new)
+                .toList();
+
+        return new UserResponse(userId, user.getName(), user.getEmail(), orders);
     }
 
     public UserResponse update(UUID userId, UserRequest request) {

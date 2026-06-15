@@ -28,4 +28,19 @@ public class Order {
         this.products = products;
     }
 
+    public Status getStatus() {
+        return status;
+    }
+
+    public UUID getUserId() {
+        return userId;
+    }
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public String getProducts() {
+        return products;
+    }
 }
