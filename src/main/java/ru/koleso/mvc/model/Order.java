@@ -17,4 +17,15 @@ public class Order {
     private BigDecimal amount;
 
     private String products;
+
+    public Order() {
+    }
+
+    public Order(Status status, UUID userId, BigDecimal amount, String products) {
+        this.status = status;
+        this.userId = userId;
+        this.amount = amount;
+        this.products = products;
+    }
+
 }
