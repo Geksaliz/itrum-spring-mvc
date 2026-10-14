@@ -1,4 +1,4 @@
-package ru.koleso.spring_mvc;
+package ru.koleso.mvc;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
